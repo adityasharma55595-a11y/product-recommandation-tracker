@@ -1,0 +1,17 @@
+name: BJ Worker Daily Run
+
+on:
+  schedule:
+    # Runs daily at 05:00 UTC (10:30 IST). Change as needed.
+    - cron: "0 5 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  call-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Worker /run
+        run: |
+          curl -sS -X GET "https://lingering-night-69fe.adityasharma55595.workers.dev/run" \
+            -H "User-Agent: github-actions" \
+            --fail
